@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "afyakit"
+version = "0.1.0"
+description = "Offline health-facility data quality toolkit: validation, ICD-10 lookup, data-quality scoring, monthly reports and DHIS2 payloads. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Edward Siringi" }]
+keywords = ["dhis2", "health-information", "data-quality", "icd-10", "offline", "kenya", "khis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.scripts]
+afyakit = "afyakit.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["afyakit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
